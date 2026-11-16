@@ -36,6 +36,7 @@ const MANAGER_NAV = [
   { id: 'team',    icon: 'ti-chart-bar', label: 'Team' },
   { id: 'teamcal', icon: 'ti-calendar',  label: 'Calendar' },
   { id: 'teamact', icon: 'ti-activity',  label: 'Activity' },
+  { id: 'tools',   icon: 'ti-calculator', label: 'Tools' },
 ]
 const MANAGER_TAB = { team: 'overview', teamcal: 'calendar', teamact: 'activity' }
 
@@ -106,7 +107,7 @@ export default function App() {
   const [focusGuestId, setFocusGuestId] = useState(null)
   const [moreOpen, setMoreOpen] = useState(false)
   useEffect(() => {
-    if (isManager && !MANAGER_TAB[screen]) setScreen('team')
+    if (isManager && !MANAGER_TAB[screen] && screen !== 'tools') setScreen('team')
     if (!isManager && MANAGER_TAB[screen]) setScreen('today')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isManager])
@@ -278,7 +279,7 @@ export default function App() {
                 onStartNewWeek={() => { reload(); setScreen('today') }}
               />
             )}
-            {!isManager && screen === 'tools'  && <ToolsHub guests={guests} addGuest={addGuest} onGoToGuest={() => setScreen('guests')} />}
+            {screen === 'tools'  && <ToolsHub guests={isManager ? teamGuests : guests} addGuest={addGuest} onGoToGuest={() => setScreen(isManager ? 'team' : 'guests')} />}
             {isManager && MANAGER_TAB[screen] && <ManagerScreen guests={teamGuests} interactions={teamActivity} isMobile={isMobile} currentStaffId={staff.id} tab={MANAGER_TAB[screen]} onTab={t => setScreen(Object.keys(MANAGER_TAB).find(k => MANAGER_TAB[k] === t))} />}
           </ErrorBoundary>
         </div>
